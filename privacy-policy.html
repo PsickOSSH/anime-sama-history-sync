@@ -85,15 +85,15 @@
 <body>
   <div class="container">
     <h1>Politique de confidentialité</h1>
-    <p><strong>Anime Sama - History Sync</strong> | Version 1.1.5 | Mise à jour : 1er novembre 2026</p>
+    <p><strong>Anime Sama - History Sync</strong> | Version 1.1.6 | Mise à jour : 5 décembre 2026</p>
 
     <h2>1. Données collectées</h2>
     <ul>
       <li><strong>Identité Google :</strong> Nom, email, photo de profil (via OAuth 2.0)</li>
       <li><strong>Historique anime-sama :</strong> Données depuis localStorage anime-sama (visionnage, favoris, watchlist)</li>
       <li><strong>Tokens d'authentification :</strong> Refresh token et access token pour accéder à Google Drive</li>
-      <li><strong>Onglets du navigateur :</strong> L'extension liste uniquement les onglets Anime-Sama ouverts (autorisation limitée aux domaines Anime-Sama) pour mettre à jour l'état de connexion en temps réel sur vos pages, et ouvre le site via l'icône. Elle n'accède jamais aux URL, titres ou contenus des autres sites web.</li>
-      <li><strong>Affichage :</strong> Le panneau de synchronisation charge le logo d'Anime-Sama depuis <code>cdn.statically.io</code> (service tiers). Votre adresse IP est donc visible de ce service lorsque vous ouvrez la page profil.</li>
+      <li><strong>Onglets du navigateur :</strong> L'extension liste uniquement les onglets Anime-Sama ouverts (autorisation limitée aux domaines Anime-Sama) pour mettre à jour l'état de connexion en temps réel sur vos pages, et ouvre le site via l'icône. Elle peut aussi ouvrir puis fermer automatiquement sa propre page d'autorisation (voir section 9). Elle n'accède jamais aux URL, titres ou contenus des autres sites web.</li>
+      <li><strong>Affichage :</strong> Le panneau de synchronisation n'utilise plus aucune ressource tierce (icônes intégrées à l'extension). Seule votre photo de profil Google est chargée depuis les serveurs de Google (<code>googleusercontent.com</code>) lorsque vous êtes connecté.</li>
     </ul>
     <p>
       <strong>Important :</strong> L'extension n'accède <strong>jamais</strong> aux données du serveur anime-sama. 
@@ -154,6 +154,12 @@
       (vérification toutes les 2 secondes). La sauvegarde vers Google Drive se déclenche automatiquement environ 1 seconde après un changement.
       Si votre historique a été modifié à la fois sur cet appareil et ailleurs, les deux versions sont fusionnées (en cas de conflit sur une même entrée, la version de l'appareil en cours d'utilisation est conservée). Une copie de l'historique local est conservée dans le navigateur avant toute mise à jour (<code>anime-sama-pre-sync-backup</code>).
     </p>
+    <p>
+      <strong>Vérification manuelle :</strong> Le bouton « Vérifier la sync » déclenche immédiatement la même synchronisation (lecture de Google Drive, fusion, puis envoi si nécessaire). Aucune donnée supplémentaire n'est collectée.
+    </p>
+    <p>
+      <strong>Page de consultation (lecture seule) :</strong> Sur la page <code>psickossh.github.io/anime-sama-history-sync/Anime-Sama-History-Sync-Profil.html</code>, l'extension se contente de lire votre sauvegarde Google Drive pour l'afficher. Elle n'y envoie <strong>jamais</strong> de données vers Google Drive et ne modifie pas l'état de synchronisation de vos autres appareils. L'historique affiché est copié uniquement dans le stockage local de cette page, dans votre navigateur.
+    </p>
 
     <h2>5. Qui accède à vos données</h2>
     <ul>
@@ -166,7 +172,7 @@
     <h2>6. Vos droits (RGPD) & Portabilité</h2>
     <ul>
       <li><strong>Accès :</strong> L'accès au fichier <code>anime-sama-history.json</code> nécessite un outil compatible avec l'API Google Drive (l'interface Drive Web classique ne l'affiche pas car il est dans le dossier caché <code>appDataFolder</code>).</li>
-      <li><strong>Exportation / Importation :</strong> Vous pouvez désormais <strong>télécharger</strong> une copie locale de votre historique (format <code>.json</code>) ou <strong>importer</strong> un fichier de sauvegarde directement depuis l'interface ajoutée au site Anime-Sama, garantissant la portabilité de vos données.</li>
+      <li><strong>Exportation / Importation :</strong> Vous pouvez désormais <strong>télécharger</strong> une copie locale de votre historique (format <code>.json</code>) ou <strong>importer</strong> un fichier de sauvegarde directement depuis l'interface ajoutée au site Anime-Sama, garantissant la portabilité de vos données. Avant un import, une copie de l'historique actuel est conservée dans le navigateur (<code>anime-sama-pre-import-backup</code>). Sur la page de consultation (lecture seule), un fichier importé est seulement affiché : il n'est jamais envoyé sur Google Drive.</li>
       <li><strong>Suppression :</strong> La suppression du fichier n'est pas possible via l'extension. Vous pouvez supprimer le fichier manuellement depuis Google Drive en allant dans Paramètres → Gérer les applications → Anime Sama - History Sync → Supprimer les données associées.</li> 
       <li><strong>Retrait du consentement :</strong> La déconnexion de l'extension révoque les tokens auprès de Google, supprime les tokens et les données de session du navigateur et empêche toute nouvelle collecte de données, mais ne supprime pas les données déjà stockées dans Drive. Pour les effacer, utilisez la procédure de suppression via Google Drive décrite ci-dessus.</li>
     </ul>
@@ -200,10 +206,11 @@
     <p><strong>Permissions d'accès réseau :</strong></p>
     <ul>
       <li><code>https://anime-sama.tv</code>, <code>.si</code>, <code>.to</code>, <code>.org</code>, <code>.fr</code>, <code>.eu</code>, <code>.pw</code> : Accès au localStorage du site pour récupérer l'historique</li>
-      <li><code>https://psickossh.github.io/anime-sama-history-sync/Anime-Sama-History-Sync-Profil.html</code> : Page de profil de l'extension (connexion mobile)</li>
+      <li><code>https://psickossh.github.io/*</code> (Firefox) et <code>https://psickossh.github.io/anime-sama-history-sync/Anime-Sama-History-Sync-Profil.html</code> : Page de profil de l'extension (connexion mobile et consultation en lecture seule). L'extension n'agit que sur cette page.</li>
       <li><code>https://www.googleapis.com/*</code> : Communication avec l'API Google Drive</li>
       <li><code>https://oauth-backend.psickossh.workers.dev/*</code> : Backend OAuth sécurisé</li>
     </ul>
+    <p><strong>Accord des autorisations :</strong> Sur Firefox, ces accès aux sites sont « facultatifs » et doivent être accordés par vous. Sur Chrome, ils sont accordés à l'installation mais peuvent être restreints. S'il en manque, l'extension ouvre une page qui vous demande de les accorder (à l'installation, à la mise à jour ou lors de la connexion) ; elle se ferme automatiquement une fois l'accès accordé. L'extension vérifie seulement si ces accès sont accordés, sans rien collecter.</p>
 
     <h2>10. Scopes Google Drive</h2>
     <p>L'extension demande uniquement les accès suivants à votre compte Google :</p>
@@ -229,6 +236,3 @@
   </div>
 </body>
 </html>
-
-
-
