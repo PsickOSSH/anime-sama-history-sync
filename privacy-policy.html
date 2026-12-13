@@ -85,7 +85,7 @@
 <body>
   <div class="container">
     <h1>Politique de confidentialité</h1>
-    <p><strong>Anime Sama - History Sync</strong> | Version 1.1.7 | Mise à jour : 5 décembre 2026</p>
+    <p><strong>Anime Sama - History Sync</strong> | Version 1.1.8 | Mise à jour : 13 décembre 2026</p>
 
     <h2>1. Données collectées</h2>
     <ul>
@@ -114,7 +114,7 @@
       </tr>
       <tr>
         <td><strong>Navigateur local</strong></td>
-        <td>Refresh token, access token, métadonnées utilisateur, dernier état synchronisé de l'historique (pour fusionner les modifications entre appareils)</td>
+        <td>Refresh token, access token, métadonnées utilisateur, dernier état synchronisé de l'historique, conservé séparément pour chaque domaine anime-sama (pour fusionner les modifications entre appareils)</td>
         <td>Stockage local non chiffré</td>
       </tr>
       <tr>
@@ -153,6 +153,9 @@
       <strong>Détection automatique des changements :</strong> L'extension surveille en temps réel les modifications dans votre historique anime-sama 
       (vérification toutes les 2 secondes). La sauvegarde vers Google Drive se déclenche automatiquement environ 1 seconde après un changement.
       Si votre historique a été modifié à la fois sur cet appareil et ailleurs, les deux versions sont fusionnées (en cas de conflit sur une même entrée, la version de l'appareil en cours d'utilisation est conservée). Une copie de l'historique local est conservée dans le navigateur avant toute mise à jour (<code>anime-sama-pre-sync-backup</code>).
+    </p>
+    <p>
+      <strong>Protections contre la perte de données :</strong> Rien n'est envoyé sur Google Drive tant que la sauvegarde existante n'a pas été lue et fusionnée. Un navigateur ou un domaine sans historique récupère la sauvegarde Drive au lieu de l'écraser. Un historique dont toutes les listes sont vides ne remplace jamais une sauvegarde non vide : si vous videz toutes vos listes, elles sont restaurées depuis Drive.
     </p>
     <p>
       <strong>Vérification manuelle :</strong> Le bouton « Vérifier la sync » déclenche immédiatement la même synchronisation (lecture de Google Drive, fusion, puis envoi si nécessaire). Aucune donnée supplémentaire n'est collectée.
